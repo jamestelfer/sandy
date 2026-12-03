@@ -1,8 +1,8 @@
 diff --git a/src/process-handle.ts b/src/process-handle.ts
-index 85e4c103495413c0135ffb167b5b0a58f39e3a2c..5d724a26bcb187a0724e0ad002d4beb6c5fa2ee7 100644
+index daf0921a5318d64518c5df51db3492c9d79a26bb..9b357c8a6877ca10bcb611bbf807b70b30f8cd18 100644
 --- a/src/process-handle.ts
 +++ b/src/process-handle.ts
-@@ -10,11 +10,11 @@ export class SandboxProcess {
+@@ -13,11 +13,11 @@ export class SandboxProcess {
  	readonly pid: string;
  	readonly exited: Promise<number>;
  	private proc: ShuruProcess;
@@ -16,6 +16,14 @@ index 85e4c103495413c0135ffb167b5b0a58f39e3a2c..5d724a26bcb187a0724e0ad002d4beb6
 +		stderr: [],
 +		exit: [],
 +	};
- 
- 	constructor(proc: ShuruProcess, pid: string) {
- 		this.proc = proc;
+ 	private stdinQueue: {
+ 		chunk: Buffer;
+ 		resolve: () => void;
+@@ -76,6 +76,7 @@ export class SandboxProcess {
+ 	private pumpStdin(): void {
+ 		while (this.stdinQueue.length > 0) {
+ 			const next = this.stdinQueue[0];
++			if (!next) return;
+ 			if (
+ 				this.stdinInFlight > 0 &&
+ 				this.stdinInFlight + next.chunk.length > STDIN_WINDOW
