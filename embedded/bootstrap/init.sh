@@ -11,6 +11,8 @@ set -eu
 
 readonly BOOTSTRAP=/tmp/bootstrap
 readonly CERT_FILE="${BOOTSTRAP}/certs/nscacert.pem"
+readonly INSTALL_MAX_ATTEMPTS=3
+readonly INSTALL_RETRY_DELAY=2
 
 prerequisites() {
   echo "[--> install prerequisites"
@@ -72,7 +74,27 @@ profiles() {
 dependencies() {
   echo "[--> install workspace dependencies"
   cd /workspace
-  aube install
+  attempt=1
+  while [ "${attempt}" -le "${INSTALL_MAX_ATTEMPTS}" ]; do
+    set -- \
+      --network-concurrency=16 \
+      --fetch-retries=6 \
+      --fetch-retry-factor=2 \
+      --fetch-retry-mintimeout=1000 \
+      --fetch-retry-maxtimeout=10000
+    if [ "${attempt}" -gt 1 ]; then
+      echo "Retrying install (${attempt}/${INSTALL_MAX_ATTEMPTS})..." >&2
+      set -- --prefer-offline "$@"
+    fi
+    if aube install "$@"; then
+      return 0
+    fi
+    if [ "${attempt}" -lt "${INSTALL_MAX_ATTEMPTS}" ]; then
+      sleep "${INSTALL_RETRY_DELAY}"
+    fi
+    attempt=$((attempt + 1))
+  done
+  return 1
 }
 
 run_all() {

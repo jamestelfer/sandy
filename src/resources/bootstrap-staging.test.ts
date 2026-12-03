@@ -95,3 +95,87 @@ describe("stageBootstrapFiles", () => {
     expect(stagedInit).toBe(embeddedInit)
   })
 })
+
+async function runDependenciesStep(
+  tmpDir: string,
+  failUntilAttempt: number,
+): Promise<{ exitCode: number; invocations: string[] }> {
+  const bootstrapDir = path.join(tmpDir, "bootstrap")
+  const workspaceDir = path.join(tmpDir, "workspace")
+  const binDir = path.join(tmpDir, "bin")
+  const logFile = path.join(tmpDir, "aube-calls.log")
+  const countFile = path.join(tmpDir, "aube-count")
+  await fs.mkdir(workspaceDir, { recursive: true })
+  await fs.mkdir(binDir, { recursive: true })
+  await stageBootstrapFiles(bootstrapDir, noopLogger)
+
+  const fakeAube = path.join(binDir, "aube")
+  await fs.writeFile(
+    fakeAube,
+    [
+      "#!/bin/sh",
+      "set -eu",
+      `count_file="${countFile}"`,
+      `log_file="${logFile}"`,
+      'count=0; [ -f "$count_file" ] && count="$(cat "$count_file")"',
+      "count=$((count + 1))",
+      'echo "$count" > "$count_file"',
+      'echo "$*" >> "$log_file"',
+      `if [ "$count" -le ${failUntilAttempt} ]; then exit 1; fi`,
+      "exit 0",
+      "",
+    ].join("\n"),
+    { mode: 0o755 },
+  )
+
+  const init = await fs.readFile(path.join(bootstrapDir, "init.sh"), "utf-8")
+  const testInit = path.join(tmpDir, "init.sh")
+  await fs.writeFile(
+    testInit,
+    init
+      .replaceAll("/tmp/bootstrap", bootstrapDir)
+      .replaceAll(" /workspace", ` ${workspaceDir}`)
+      .replaceAll("readonly INSTALL_RETRY_DELAY=2", "readonly INSTALL_RETRY_DELAY=0"),
+  )
+
+  const proc = Bun.spawn(["sh", testInit, "dependencies"], {
+    stdout: "pipe",
+    stderr: "pipe",
+    env: { ...process.env, PATH: `${binDir}:${process.env.PATH ?? ""}` },
+  })
+  const exitCode = await proc.exited
+  const invocations = (await fs.readFile(logFile, "utf-8")).trim().split("\n")
+  return { exitCode, invocations }
+}
+
+describe("init.sh dependencies step", () => {
+  test("passes tuned concurrency and retry flags without --prefer-offline on first attempt", async () => {
+    await using tmpDir = await makeTmpDir("bootstrap-deps-ok-")
+    const { exitCode, invocations } = await runDependenciesStep(tmpDir.path, 0)
+
+    expect(exitCode).toBe(0)
+    expect(invocations).toHaveLength(1)
+    expect(invocations[0]).toBe(
+      "install --network-concurrency=16 --fetch-retries=6 --fetch-retry-factor=2 --fetch-retry-mintimeout=1000 --fetch-retry-maxtimeout=10000",
+    )
+  })
+
+  test("retries transient failures with --prefer-offline to reuse cached packuments", async () => {
+    await using tmpDir = await makeTmpDir("bootstrap-deps-retry-")
+    const { exitCode, invocations } = await runDependenciesStep(tmpDir.path, 2)
+
+    expect(exitCode).toBe(0)
+    expect(invocations).toHaveLength(3)
+    expect(invocations[0]).not.toContain("--prefer-offline")
+    expect(invocations[1]).toContain("install --prefer-offline ")
+    expect(invocations[2]).toContain("install --prefer-offline ")
+  })
+
+  test("exits non-zero after exhausting all attempts", async () => {
+    await using tmpDir = await makeTmpDir("bootstrap-deps-fail-")
+    const { exitCode, invocations } = await runDependenciesStep(tmpDir.path, 99)
+
+    expect(exitCode).toBe(1)
+    expect(invocations).toHaveLength(3)
+  })
+})
