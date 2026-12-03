@@ -43,6 +43,6 @@
     "typescript-language-server": "^6.0.0"
   },
   "patchedDependencies": {
-    "@superhq/shuru@0.4.2": "patches/@superhq%2Fshuru@0.4.2.patch"
+    "@superhq/shuru@0.6.0": "patches/@superhq%2Fshuru@0.6.0.patch"
   }
 }
