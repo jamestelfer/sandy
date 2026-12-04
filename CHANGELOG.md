@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.3](https://github.com/jamestelfer/sandy/compare/v0.14.2...v0.14.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @superhq/shuru to ^0.6.0 ([#88](https://github.com/jamestelfer/sandy/issues/88)) ([bb1e207](https://github.com/jamestelfer/sandy/commit/bb1e207d66fc4879151da1f969cfa58d5c73510d))
+* **deps:** update dependency bun to v1.4.5 ([#95](https://github.com/jamestelfer/sandy/issues/95)) ([bdb5659](https://github.com/jamestelfer/sandy/commit/bdb56599b7a20633382c417cd2f98b7752a1f89e))
+* **deps:** update dependency goreleaser to v2.20.3 ([#94](https://github.com/jamestelfer/sandy/issues/94)) ([b711a75](https://github.com/jamestelfer/sandy/commit/b711a75cf0d1e85314245ffd68ea427d7bb6129a))
+* **deps:** update github actions ([#100](https://github.com/jamestelfer/sandy/issues/100)) ([2cd3e91](https://github.com/jamestelfer/sandy/commit/2cd3e916d0235366a01fdfe43aabc3829d5128ab))
+* **deps:** update github actions ([#92](https://github.com/jamestelfer/sandy/issues/92)) ([536c9bf](https://github.com/jamestelfer/sandy/commit/536c9bf2d7e04df6c18aa126ee14e15392a9f791))
+* **sandbox:** stabilise dependency installation during image creation ([#99](https://github.com/jamestelfer/sandy/issues/99)) ([f07089f](https://github.com/jamestelfer/sandy/commit/f07089f8ee477b3f926ed29542f57df472460a56))
+
 ## [0.14.2](https://github.com/jamestelfer/sandy/compare/v0.14.1...v0.14.2) (2026-11-27)
 
 
