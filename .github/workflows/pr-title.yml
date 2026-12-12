@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   conventional-pr-title:
-    uses: jamestelfer/.github/.github/workflows/conventional-pr-title.yml@20feef74f2a3f85e47ac6b6ec43c12b8a3356821 # main
+    uses: jamestelfer/.github/.github/workflows/conventional-pr-title.yml@7c3f7a3b4d7eebef34211c6a7539ccdb5b631ec0 # main
