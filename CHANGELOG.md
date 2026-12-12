@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.4](https://github.com/jamestelfer/sandy/compare/v0.14.3...v0.14.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency go to v1.27.5 ([#101](https://github.com/jamestelfer/sandy/issues/101)) ([a78f1e8](https://github.com/jamestelfer/sandy/commit/a78f1e8f8cf39d5052982b8577f7e8375f6b0721))
+* **deps:** update dependency goreleaser to v2.20.5 ([#102](https://github.com/jamestelfer/sandy/issues/102)) ([d93826f](https://github.com/jamestelfer/sandy/commit/d93826f2212cd554f55c2a3b99bd06809054b31f))
+* **deps:** update jamestelfer/.github digest to 7c3f7a3 ([#104](https://github.com/jamestelfer/sandy/issues/104)) ([62081a2](https://github.com/jamestelfer/sandy/commit/62081a223e2c18534d36047c7dacbab2f2390a0c))
+
 ## [0.14.3](https://github.com/jamestelfer/sandy/compare/v0.14.2...v0.14.3) (2026-12-03)
 
 
