@@ -2,7 +2,7 @@
 binstaller = "github:binary-install/binstaller"
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 node = "26"
 bun = "1.4.5"
 goreleaser = "2.20.5"
