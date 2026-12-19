@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.5](https://github.com/jamestelfer/sandy/compare/v0.14.4...v0.14.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency goreleaser to v2.20.6 ([#107](https://github.com/jamestelfer/sandy/issues/107)) ([7f8e3e5](https://github.com/jamestelfer/sandy/commit/7f8e3e5684f387c7ec504066e5926ebf12a0ab82))
+* **deps:** update jdx/mise-action action to v5.6.0 ([#105](https://github.com/jamestelfer/sandy/issues/105)) ([92a9c06](https://github.com/jamestelfer/sandy/commit/92a9c0615133c9670180373f824eae5cb35b140a))
+
 ## [0.14.4](https://github.com/jamestelfer/sandy/compare/v0.14.3...v0.14.4) (2026-12-12)
 
 
